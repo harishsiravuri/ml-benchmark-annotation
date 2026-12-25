@@ -6,7 +6,7 @@ Web interface for verifying extracted machine learning benchmark results and ans
 
 ## Overview
 
-This repository hosts a static annotation interface used in an IRB-approved research study at Northern Illinois University (Department of Computer Science). Participants verify numeric benchmark results extracted from machine learning papers on arXiv, record stated experimental conditions (dataset split, metric variant, pretraining/external data, and evaluation setting), and classify cross-paper benchmark comparison outcomes.
+This repository hosts a static annotation interface used in an academic research study. Participants verify numeric benchmark results extracted from machine learning papers on arXiv, record stated experimental conditions (dataset split, metric variant, pretraining/external data, and evaluation setting), and classify cross-paper benchmark comparison outcomes.
 
 ## Batches
 
