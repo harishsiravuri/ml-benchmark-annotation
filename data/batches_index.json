@@ -1,0 +1,51 @@
+[
+  {
+    "batch_id": "tier1_records_p1",
+    "title": "ML Paper Result Verification (Archive Set A \u2014 30 Records)",
+    "schema_type": "tier1_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "tier1_records_p2",
+    "title": "ML Paper Result Verification (Archive Set B \u2014 30 Records)",
+    "schema_type": "tier1_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "tier1_qa_30",
+    "title": "ML Benchmark Comparison Questions (30 Items)",
+    "schema_type": "tier1_qa",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "tier2_overlap_40",
+    "title": "ML Paper Table Extraction Verification (New Domains Overlap \u2014 40 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 40,
+    "estimated_minutes": 45
+  },
+  {
+    "batch_id": "tier2_rem_a",
+    "title": "ML Paper Table Extraction Verification (New Domains Set A \u2014 40 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 40,
+    "estimated_minutes": 45
+  },
+  {
+    "batch_id": "tier2_rem_b",
+    "title": "ML Paper Table Extraction Verification (New Domains Set B \u2014 40 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 40,
+    "estimated_minutes": 45
+  },
+  {
+    "batch_id": "tier2_rem_c",
+    "title": "ML Paper Table Extraction Verification (New Domains Set C \u2014 40 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 40,
+    "estimated_minutes": 45
+  }
+]

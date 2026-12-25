@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Benchmark Annotation Study</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-title" id="studyTitle">ML Benchmark Annotation</div>
+          <div class="brand-sub" id="studySubtitle">
+            Northern Illinois University &middot; Research Study
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="badge badge-pid" id="pidBadge" title="Participant ID">PID: —</span>
+          <span class="badge badge-progress" id="progressBadge">0 / 0 done</span>
+          <span class="save-indicator" id="saveIndicator">Saved</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="guideToggleBtn">
+            Annotation Guide
+          </button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- Collapsible Annotation Guide Modal/Drawer -->
+    <section id="guidePanel" class="guide-panel hidden" aria-label="Annotation Guide">
+      <div class="guide-inner">
+        <div class="guide-header">
+          <h2>Annotation Instructions &amp; Field Definitions</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="guideCloseBtn">Close</button>
+        </div>
+        <div id="guideContent" class="guide-content"></div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Batch Index View (shown if no ?batch= parameter) -->
+      <section id="indexView" class="card hidden">
+        <h1>ML Benchmark Annotation Portal</h1>
+        <p class="muted">
+          Select an annotation batch below to preview or test. Prolific participants are routed
+          directly to their assigned batch via URL parameters.
+        </p>
+        <div id="batchList" class="batch-grid"></div>
+      </section>
+
+      <!-- Welcome / Consent / PID View -->
+      <section id="introView" class="card hidden">
+        <h1 id="introTitle">Loading study...</h1>
+        <p id="introDesc" class="lead"></p>
+        <div class="info-box">
+          <h3>Before You Begin</h3>
+          <ul>
+            <li>
+              <strong>What you will do:</strong> Check extracted benchmark results or answer
+              benchmark comparison questions using the inline table spans, excerpts, and 1-click
+              arXiv paper links provided on each item.
+            </li>
+            <li>
+              <strong>Auto-save:</strong> Your answers are saved automatically in this browser after
+              every click. You may refresh the page without losing work.
+            </li>
+            <li>
+              <strong>Completion:</strong> All items in this batch must be completed to unlock the
+              Submit button and receive your Prolific completion link.
+            </li>
+            <li>
+              <strong>Voluntary research participation:</strong> Conducted at Northern Illinois
+              University (IRB-approved). No personal identifying information beyond your Prolific ID
+              is collected.
+            </li>
+          </ul>
+        </div>
+        <div id="manualPidWrap" class="manual-pid hidden">
+          <label for="manualPidInput">
+            <strong>Participant / Tester ID</strong> (auto-filled when opened from Prolific):
+          </label>
+          <input
+            type="text"
+            id="manualPidInput"
+            placeholder="e.g., TEST_HARISH or your Prolific ID"
+          />
+        </div>
+        <div class="intro-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="startBtn">
+            Start / Resume Annotation
+          </button>
+          <button type="button" class="btn btn-secondary" id="introGuideBtn">
+            Read Full Instructions
+          </button>
+        </div>
+      </section>
+
+      <!-- Main Annotation Workspace -->
+      <section id="workView" class="hidden">
+        <!-- Item Navigator Strip -->
+        <div class="nav-strip card">
+          <div class="nav-strip-top">
+            <span class="nav-label">Items (click any number to jump):</span>
+            <div class="nav-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="jumpIncompleteBtn">
+                Next Incomplete
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="downloadDraftBtn">
+                Export Backup JSON
+              </button>
+            </div>
+          </div>
+          <div id="itemPills" class="item-pills"></div>
+        </div>
+
+        <!-- Two-Column Workspace -->
+        <div class="workspace-grid">
+          <!-- Left: Evidence -->
+          <div class="evidence-col">
+            <div class="card evidence-card" id="evidenceCard"></div>
+          </div>
+
+          <!-- Right: Annotation Form -->
+          <div class="form-col">
+            <div class="card form-card">
+              <div class="form-card-header">
+                <h2 id="formItemTitle">Item</h2>
+                <span id="itemStatusBadge" class="status-pill status-incomplete">Incomplete</span>
+              </div>
+              <form id="annotationForm" novalidate></form>
+              <div class="item-nav-footer">
+                <button type="button" class="btn btn-secondary" id="prevBtn">&larr; Previous</button>
+                <span class="item-counter" id="itemCounter">1 / 30</span>
+                <button type="button" class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Panel -->
+        <div class="card submit-panel" id="submitPanel">
+          <div class="submit-summary">
+            <h3 id="submitHeading">Submit Completed Batch</h3>
+            <p id="submitStatusText" class="muted">
+              Complete all items to enable submission.
+            </p>
+            <div id="missingList" class="missing-list"></div>
+          </div>
+          <div class="submit-actions">
+            <button type="button" class="btn btn-success btn-lg" id="submitBtn" disabled>
+              Submit All Annotations
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Completion Screen -->
+      <section id="completeView" class="card complete-card hidden">
+        <div class="complete-icon">&#10003;</div>
+        <h1>Thank You! Your Annotations Were Submitted.</h1>
+        <p class="lead" id="completeMessage">
+          Your responses have been recorded. Click the button below to return to Prolific and
+          register your completion.
+        </p>
+        <div class="completion-code-box">
+          <div class="cc-label">Prolific Completion Code</div>
+          <div class="cc-value" id="completionCodeDisplay">--------</div>
+        </div>
+        <div class="complete-actions">
+          <a id="prolificReturnLink" href="#" class="btn btn-primary btn-lg">
+            Return to Prolific &amp; Complete Study
+          </a>
+          <button type="button" class="btn btn-secondary" id="downloadReceiptBtn">
+            Download Response Copy (JSON)
+          </button>
+        </div>
+        <p id="fallbackNotice" class="warning-box hidden"></p>
+      </section>
+
+      <!-- Error Banner -->
+      <section id="errorView" class="card error-card hidden">
+        <h2>Unable to Load Study</h2>
+        <p id="errorMessage"></p>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
