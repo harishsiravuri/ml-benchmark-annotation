@@ -47,7 +47,7 @@
         {
           key: "pointer_correct",
           label: "Pointer / Row-Col Correct?",
-          hint: "Does the cell point to the stated method, dataset, and metric?",
+          hint: "Does the cell point to the stated method, dataset, and metric? Mark No if any of those is wrong, or if it is not a benchmark score (e.g., parameter count).",
           type: "radio",
           required: true,
           options: [
@@ -66,7 +66,7 @@
         {
           key: "metric_variant",
           label: "Metric Variant",
-          hint: "Exact metric variant if specified (otherwise standard or not_stated).",
+          hint: "Select 'standard' if no special variant is specified beyond the base metric name; choose a specific variant only if explicitly stated.",
           type: "select_other",
           required: true,
           options: [
@@ -886,11 +886,14 @@
     const missingList = $("missingList");
     missingList.innerHTML = "";
 
+    const readyBanner = $("readyBanner");
     if (missing.length === 0) {
       submitBtn.disabled = false;
+      if (readyBanner) readyBanner.classList.remove("hidden");
       statusText.textContent = `All ${total} items are complete. Click below to submit and get your Prolific completion code.`;
     } else {
       submitBtn.disabled = true;
+      if (readyBanner) readyBanner.classList.add("hidden");
       statusText.textContent = `${missing.length} item${missing.length === 1 ? "" : "s"} remaining before submission unlocks:`;
       missing.slice(0, 20).forEach((idx) => {
         const chip = document.createElement("button");
@@ -906,6 +909,27 @@
         more.textContent = `+${missing.length - 20} more`;
         missingList.appendChild(more);
       }
+    }
+    updateNextButtonUi(missing);
+  }
+
+  function updateNextButtonUi(missing) {
+    const nextBtn = $("nextBtn");
+    if (!nextBtn || !state.batch) return;
+    const isLast = state.currentIdx === state.batch.items.length - 1;
+    nextBtn.classList.remove("btn-primary", "btn-success");
+    if (!isLast) {
+      nextBtn.disabled = false;
+      nextBtn.classList.add("btn-primary");
+      nextBtn.innerHTML = "Next &rarr;";
+    } else if (missing.length === 0) {
+      nextBtn.disabled = false;
+      nextBtn.classList.add("btn-success");
+      nextBtn.innerHTML = "Submit All Annotations &#10003;";
+    } else {
+      nextBtn.disabled = false;
+      nextBtn.classList.add("btn-primary");
+      nextBtn.innerHTML = "Jump to Missing &rarr;";
     }
   }
 
@@ -927,7 +951,7 @@
 
     $("itemCounter").textContent = `${idx + 1} / ${state.batch.items.length}`;
     $("prevBtn").disabled = idx === 0;
-    $("nextBtn").disabled = idx === state.batch.items.length - 1;
+    updateNextButtonUi(getCompletionStats().missing);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1143,7 +1167,21 @@
 
     // Navigation & Utility Buttons
     $("prevBtn").addEventListener("click", () => goToItem(state.currentIdx - 1));
-    $("nextBtn").addEventListener("click", () => goToItem(state.currentIdx + 1));
+    $("nextBtn").addEventListener("click", () => {
+      const isLast = state.currentIdx === state.batch.items.length - 1;
+      if (!isLast) {
+        goToItem(state.currentIdx + 1);
+        return;
+      }
+      const { missing } = getCompletionStats();
+      if (missing.length === 0) {
+        submitAll();
+      } else {
+        goToItem(missing[0]);
+      }
+    });
+    const topSubmitBtn = $("topSubmitBtn");
+    if (topSubmitBtn) topSubmitBtn.addEventListener("click", submitAll);
 
     $("jumpIncompleteBtn").addEventListener("click", () => {
       const { missing } = getCompletionStats();
