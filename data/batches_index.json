@@ -47,5 +47,75 @@
     "schema_type": "tier2_records",
     "n_items": 40,
     "estimated_minutes": 45
+  },
+  {
+    "batch_id": "transfer100_b01",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 1/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b02",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 2/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b03",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 3/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b04",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 4/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b05",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 5/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b06",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 6/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b07",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 7/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b08",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 8/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b09",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 9/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
+  },
+  {
+    "batch_id": "transfer100_b10",
+    "title": "ML Paper Table Extraction Verification (Transfer Set 10/10 \u2014 30 Records)",
+    "schema_type": "tier2_records",
+    "n_items": 30,
+    "estimated_minutes": 35
   }
 ]
